@@ -21,6 +21,7 @@ public class Biblioteca {
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
+        if (prestamosDe(persona).size() >= 3) return false;
         libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
         return true;
     }
@@ -32,12 +33,20 @@ public class Biblioteca {
         return true;
     }
 
+    public List<Libro> prestamosDe(String persona) {
+        String nombre = validar(persona);
+        return libros.values().stream()
+                .filter(l -> nombre.equalsIgnoreCase(l.prestatario())).toList();
+    }
+
     public boolean devolver(int id) {
         Libro libro = libros.get(id);
         if (libro == null || libro.disponible()) return false;
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null));
         Queue<String> cola = reservas.get(id);
-        String siguiente = cola == null ? null : cola.poll();
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), siguiente));
+        while (cola != null && !cola.isEmpty()) {
+            if (prestar(id, cola.poll())) break;
+        }
         return true;
     }
 

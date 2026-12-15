@@ -33,7 +33,7 @@ public class Main {
                         case "3" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
                             String persona = leer(entrada, "Nombre del prestatario: ");
-                            System.out.println(biblioteca.prestar(id, persona) ? "Préstamo registrado." : "Libro inexistente o no disponible.");
+                            System.out.println(biblioteca.prestar(id, persona) ? "Préstamo registrado." : "Libro no disponible o límite de 3 préstamos alcanzado.");
                         }
                         case "4" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
